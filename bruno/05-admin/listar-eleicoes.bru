@@ -1,0 +1,15 @@
+meta {
+  name: Listar eleicoes
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/admin/elections
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}

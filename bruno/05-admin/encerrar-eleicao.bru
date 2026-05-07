@@ -1,0 +1,15 @@
+meta {
+  name: Encerrar eleicao
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/elections/{{electionId}}/close
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}

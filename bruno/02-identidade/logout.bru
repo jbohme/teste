@@ -1,0 +1,21 @@
+meta {
+  name: Logout (Bearer revoga access + refresh; ou só refresh_token no JSON)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/v1/auth/logout
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "refresh_token": "{{refreshToken}}"
+  }
+}

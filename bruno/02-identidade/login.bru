@@ -1,0 +1,28 @@
+meta {
+  name: Login (ajuste institutional_id e password)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/v1/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "institutional_id": "RA123456",
+    "password": "senha-segura"
+  }
+}
+
+script:post-response {
+  const data = res.getBody();
+  if (data && data.access_token) {
+    bru.setEnvVar("token", data.access_token);
+  }
+  if (data && data.refresh_token) {
+    bru.setEnvVar("refreshToken", data.refresh_token);
+  }
+}

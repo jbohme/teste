@@ -1,0 +1,21 @@
+meta {
+  name: Registrar voto
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/v1/elections/{{electionId}}/votes
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "candidate_id": "{{candidateId}}"
+  }
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Abrir eleicao
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v1/admin/elections/{{electionId}}/open
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Elegibilidade para votar
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/v1/elections/{{electionId}}/eligibility
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Cadastrar eleitor
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/v1/voters
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Maria Silva",
+    "institutional_id": "RA123456",
+    "password": "senha-segura"
+  }
+}

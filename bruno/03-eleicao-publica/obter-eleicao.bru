@@ -1,0 +1,18 @@
+meta {
+  name: Obter eleicao
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v1/elections/{{electionId}}
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const d = res.getBody();
+  if (d && d.candidates && d.candidates[0] && d.candidates[0].id) {
+    bru.setEnvVar("candidateId", d.candidates[0].id);
+  }
+}
